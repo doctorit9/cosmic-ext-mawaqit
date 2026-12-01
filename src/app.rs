@@ -1897,22 +1897,40 @@ impl cosmic::Application for AppModel {
                 .align_x(Alignment::Center);
             self.core
                 .applet
-                .text_button(text_widget, Message::TogglePopup)
+                .autosize_window(
+                    self.core
+                        .applet
+                        .text_button(text_widget, Message::TogglePopup),
+                )
                 .into()
         } else if let Some(sz) = custom_size {
             let text_widget = widget::text(label)
                 .size(sz)
                 .font(font)
+                .wrapping(cosmic::iced::widget::text::Wrapping::None)
                 .align_x(Alignment::Center);
             self.core
                 .applet
-                .text_button(text_widget, Message::TogglePopup)
+                .autosize_window(
+                    self.core
+                        .applet
+                        .text_button(text_widget, Message::TogglePopup),
+                )
                 .into()
         } else {
-            let text_widget = self.core.applet.text(label).font(font);
+            let text_widget = self
+                .core
+                .applet
+                .text(label)
+                .font(font)
+                .wrapping(cosmic::iced::widget::text::Wrapping::None);
             self.core
                 .applet
-                .text_button(text_widget, Message::TogglePopup)
+                .autosize_window(
+                    self.core
+                        .applet
+                        .text_button(text_widget, Message::TogglePopup),
+                )
                 .into()
         }
     }
